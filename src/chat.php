@@ -14,7 +14,7 @@
 
 
     //Configurar API
-    $apiKey = $_ENV['DEEPSEEK_API_KEY'];
+    $apiKey = $_ENV['sk-f7f735da7efa429884c42b0267087d89'];
 
     $client = OpenAI::factory()
     ->withApiKey($apiKey)
