@@ -21,6 +21,22 @@
     ->withBaseUri('https://api.deepseek.com/v1')
     ->make();
 
+    //captura de mensagem no frontend
+    $json = file_get_contents("php://input");
+    $data = json_decode($json, true);
+    $userMessage = $data['message'] ?? '';
+
+    if(empty($userMessage)){
+        echo json_encode(['error'=> 'Mensagem vazia ou inválida']);
+        exit;
+    }
+
+    //garantir que existe o Histórico
+    $memoryPath = __DIR__ . '/../memory/chat_history.json';
+    if (!is_dir(__DIR__ . '/../memory')) {
+        mkdir(__DIR__ . '/../memory', 007, true);
+    }
+
     if(empty($userMessage)){
         echo json_encode(['error'=> 'Mensagem vazia ou inválida.']);
         exit;
